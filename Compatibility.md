@@ -19,13 +19,25 @@ requirement in disguise.
 Trinkets is the Fabric equivalent of Curios. BeaconPack is a NeoForge mod, so there is nothing to
 integrate with. If BeaconPack is ever ported to Fabric, Trinkets is what it would use there.
 
-## Recipe viewers — JEI, EMI, REI
+## JEI — supported
 
-No dedicated plugin yet. Recipes are ordinary shaped recipes and appear in any recipe viewer; every
-recipe also unlocks in the **vanilla recipe book**, which works with no extra mod at all.
+BeaconPack ships a JEI plugin, which does two things.
 
-What a dedicated plugin would add is browsing augment tiers as variants of one item, since all
-augments share a single item id. That is on the roadmap rather than shipped.
+**It tells the augments apart.** All fifteen share one registered item and differ only by a data
+component, which JEI cannot guess is meaningful — without the plugin it showed a single entry, so
+fourteen augments were invisible and their recipes all produced an indistinguishable "Augment".
+
+**It adds a fuel category**, listing every burnable item with what it is worth as runtime. That
+figure appears nowhere else in the game. The list is built from the `fuel` registry, so a datapack's
+own fuels appear in it with no extra work.
+
+## EMI and REI — not yet
+
+No plugin. Recipes are ordinary shaped recipes so they still show up, but augments will collapse
+into one entry there, exactly as they did in JEI before its plugin existed. EMI is the likelier
+next one.
+
+Every recipe also unlocks in the **vanilla recipe book**, which needs no extra mod at all.
 
 ## Other mods' effects
 
