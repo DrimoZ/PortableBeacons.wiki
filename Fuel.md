@@ -11,6 +11,7 @@ have and "15 600 units" does not.
 
 | Item | Units | Roughly |
 |---|---|---|
+| Copper Ingot | 150 | 2½ minutes |
 | Iron Ingot | 300 | 5 minutes |
 | Gold Ingot | 900 | 15 minutes |
 | Emerald | 1 800 | 30 minutes |
@@ -20,7 +21,9 @@ have and "15 600 units" does not.
 Those durations assume one basic effect kept to yourself. A level II effect shared with allies burns
 four times faster. See [Effects](Effects) for the arithmetic.
 
-Other items can be [added by a datapack](Datapack-Guide).
+Copper is priced through the convention tag `c:ingots/copper`, so any mod whose copper follows the
+convention is accepted too, with no file per mod. Other items — and other tags — can be
+[added by a datapack](Datapack-Guide).
 
 ## How refuelling works
 

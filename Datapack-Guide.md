@@ -57,8 +57,20 @@ No icon is needed: effect icons come from the vanilla effect atlas.
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `item` | item id | **required** | The consumed item. |
-| `units` | int ≥ 1 | **required** | Fuel units it yields. |
+| `item` | item id | one of these | A single consumed item. |
+| `tag` | item tag id | one of these | Every item in a tag — how one line covers every modded metal that follows the convention. |
+| `units` | int ≥ 1 | **required** | Fuel units any of them yields. |
+
+An entry must name **exactly one** of `item` and `tag`. Naming both, or neither, is rejected when the
+file is read rather than parsing into something that silently matches nothing.
+
+```json
+// data/mypack/beaconpack/fuel/steel.json
+{ "tag": "c:ingots/steel", "units": 450 }
+```
+
+An item named directly beats one matched through a tag, so you can price a single metal without
+having to exclude it from whatever convention tag it belongs to.
 
 For scale, the shipped values are iron 300, gold 900, emerald 1800, diamond 3600 and netherite
 28800 — five minutes to eight hours of one basic effect. A tier IV pack's buffer holds 36000.
