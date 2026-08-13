@@ -1,1 +1,39 @@
-Welcome to the BeaconPack wiki!
+# BeaconPack
+
+Beacon effects in an inventory item. Four tiers, augments you slot in, and a fuel cost — all
+defined in datapacks rather than in code.
+
+**NeoForge 1.21.1** · Java 21 · MIT · [Source](https://github.com/DrimoZ/BeaconPack)
+
+---
+
+## What it is
+
+A Beacon Pack sitting in your inventory projects beacon effects on you, and — from tier II up — on
+people around you. Which effects, how far, how strong, and what it costs are configured in the
+pack's own screen.
+
+It is deliberately not a beacon replacement. Every pack tier consumes a Beacon block in its recipe,
+and the aura ranges stay well below the block's 20–50 blocks: a beacon that follows you is worth
+much more than a fixed one at equal reach.
+
+## Start here
+
+| | |
+|---|---|
+| **[Getting Started](Getting-Started)** | Craft your first pack and turn it on. |
+| **[Packs and Tiers](Packs-and-Tiers)** | What each of the seven packs is worth. |
+| **[The Pack Screen](The-Pack-Screen)** | Every control, and what the meters mean. |
+| **[Effects](Effects)** | The twelve shipped effects, their cost and tier. |
+| **[Augments](Augments)** | The seven augments and their tiers. |
+| **[Fuel](Fuel)** | What burns, for how long, and how to turn it off. |
+| **[Recipes](Recipes)** | Every recipe in one place. |
+
+## For server owners and pack authors
+
+| | |
+|---|---|
+| **[Configuration](Configuration)** | The four server-side options. |
+| **[Datapack Guide](Datapack-Guide)** | Add your own effects, augments, tiers and fuels. |
+| **[Compatibility](Compatibility)** | Curios, recipe viewers, and what is not supported. |
+| **[FAQ](FAQ)** | Short answers to the recurring questions. |
