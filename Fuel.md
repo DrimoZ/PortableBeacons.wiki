@@ -11,12 +11,15 @@ have and "15 600 units" does not.
 
 | Item | Units | Roughly |
 |---|---|---|
-| Copper Ingot | 150 | 2½ minutes |
+| Copper Ingot | 150 | 2 minutes |
 | Iron Ingot | 300 | 5 minutes |
 | Gold Ingot | 900 | 15 minutes |
 | Emerald | 1 800 | 30 minutes |
 | Diamond | 3 600 | 1 hour |
 | Netherite Ingot | 28 800 | 8 hours |
+
+These are the figures the game shows you. It always rounds **down** to one unit — copper is
+150 seconds and reads as "2 min" — so a pack never promises more runtime than it has.
 
 Those durations assume one basic effect kept to yourself. A level II effect shared with allies burns
 four times faster. See [Effects](Effects) for the arithmetic.
