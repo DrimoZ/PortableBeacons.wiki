@@ -6,13 +6,13 @@ what augments do — is [datapack territory](Datapack-Guide), deliberately not c
 ## Where the file lives
 
 ```
-config/beaconpack-server.toml
+config/portablebeacons-server.toml
 ```
 
 That is the default for every world. To override it for one world only, copy the file to:
 
 ```
-<world>/serverconfig/beaconpack-server.toml
+<world>/serverconfig/portablebeacons-server.toml
 ```
 
 On a client that is `saves/<world>/serverconfig/`, on a dedicated server `<level-name>/serverconfig/`.

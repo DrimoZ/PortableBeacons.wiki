@@ -1,4 +1,4 @@
-**[BeaconPack](Home)**
+**[Portable Beacons](Home)**
 
 *Playing*
 - [Getting Started](Getting-Started)

@@ -1,15 +1,17 @@
-# BeaconPack
+# Portable Beacons
 
 Beacon effects in an inventory item. Four tiers, augments you slot in, and a fuel cost — all
 defined in datapacks rather than in code.
 
-**NeoForge 1.21.1** · Java 21 · MIT · [Source](https://github.com/DrimoZ/BeaconPack)
+**NeoForge 1.21.1** · Java 21 · MIT
+
+[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/portables-beacons) · [Source](https://github.com/DrimoZ/PortableBeacons) · [Issues](https://github.com/DrimoZ/PortableBeacons/issues)
 
 ---
 
 ## What it is
 
-A Beacon Pack sitting in your inventory projects beacon effects on you, and — from tier II up — on
+A Portable Beacon sitting in your inventory projects beacon effects on you, and — from tier II up — on
 people around you. Which effects, how far, how strong, and what it costs are configured in the
 pack's own screen.
 

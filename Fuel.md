@@ -40,10 +40,10 @@ purpose.
 
 | Pack | Buffer | Holds |
 |---|---|---|
-| Beacon Pack I | 1 200 | 20 minutes |
-| Beacon Pack II | 3 600 | 1 hour |
-| Beacon Pack III / themed | 10 800 | 3 hours |
-| Beacon Pack IV | 36 000 | 10 hours |
+| Portable Beacon I | 1 200 | 20 minutes |
+| Portable Beacon II | 3 600 | 1 hour |
+| Portable Beacon III / themed | 10 800 | 3 hours |
+| Portable Beacon IV | 36 000 | 10 hours |
 
 A Capacity augment multiplies these by 2, 3 or 4.
 

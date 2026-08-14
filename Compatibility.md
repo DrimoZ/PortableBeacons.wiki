@@ -16,12 +16,12 @@ requirement in disguise.
 
 ## Trinkets — not applicable
 
-Trinkets is the Fabric equivalent of Curios. BeaconPack is a NeoForge mod, so there is nothing to
-integrate with. If BeaconPack is ever ported to Fabric, Trinkets is what it would use there.
+Trinkets is the Fabric equivalent of Curios. Portable Beacons is a NeoForge mod, so there is nothing to
+integrate with. If Portable Beacons is ever ported to Fabric, Trinkets is what it would use there.
 
 ## JEI — supported
 
-BeaconPack ships a JEI plugin, which does two things.
+Portable Beacons ships a JEI plugin, which does two things.
 
 **It tells the augments apart.** All fifteen share one registered item and differ only by a data
 component, which JEI cannot guess is meaningful — without the plugin it showed a single entry, so
@@ -42,7 +42,7 @@ Every recipe also unlocks in the **vanilla recipe book**, which needs no extra m
 ## Other mods' effects
 
 Any registered mob effect can be projected — vanilla, another mod's, or datapack-added. Icons come
-from the vanilla effect atlas, so nothing needs a texture from BeaconPack.
+from the vanilla effect atlas, so nothing needs a texture from Portable Beacons.
 
 It is not enabled by default, though: the shipped pool is deliberately limited to the vanilla
 beacon's own effects, because an unrestricted pool turns a utility mod into a cheat item. Adding

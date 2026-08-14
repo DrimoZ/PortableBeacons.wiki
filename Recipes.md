@@ -7,7 +7,7 @@ Every recipe unlocks in the vanilla recipe book, so they show up as you gather t
 Each tier consumes the previous pack, so upgrading wastes nothing. Every tier also consumes a
 Beacon.
 
-**Beacon Pack I**
+**Portable Beacon I**
 
 ```
  I 
@@ -15,45 +15,45 @@ IBI      I = Iron Ingot      B = Beacon
  I 
 ```
 
-**Beacon Pack II**
+**Portable Beacon II**
 
 ```
  G 
-GPG      G = Gold Ingot      P = Beacon Pack I
+GPG      G = Gold Ingot      P = Portable Beacon I
  B       B = Beacon
 ```
 
-**Beacon Pack III**
+**Portable Beacon III**
 
 ```
  S 
 DPD      S = Nether Star     D = Diamond
- B       P = Beacon Pack II  B = Beacon
+ B       P = Portable Beacon II  B = Beacon
 ```
 
-**Beacon Pack IV**
+**Portable Beacon IV**
 
 ```
  S 
 NPN      S = Nether Star     N = Netherite Ingot
- B       P = Beacon Pack III B = Beacon
+ B       P = Portable Beacon III B = Beacon
 ```
 
 ## Themed packs
 
-All three branch off Beacon Pack II and share one shape:
+All three branch off Portable Beacon II and share one shape:
 
 ```
  C 
-MPM      P = Beacon Pack II  B = Beacon
+MPM      P = Portable Beacon II  B = Beacon
  B 
 ```
 
 | Pack | C | M |
 |---|---|---|
-| Cinder Pack | Blaze Rod | Magma Cream |
-| Void Pack | Dragon's Breath | Eye of Ender |
-| Tidal Pack | Heart of the Sea | Prismarine Crystals |
+| Cinder Beacon | Blaze Rod | Magma Cream |
+| Void Beacon | Dragon's Breath | Eye of Ender |
+| Tidal Beacon | Heart of the Sea | Prismarine Crystals |
 
 ## Augments
 

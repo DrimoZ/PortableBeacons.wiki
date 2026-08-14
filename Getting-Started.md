@@ -5,7 +5,7 @@
 There is no way around it: every pack tier consumes a Beacon block in its recipe. If you have a
 working beacon, you are ready.
 
-## 2. Craft a Beacon Pack I
+## 2. Craft a Portable Beacon I
 
 ```
  I 
@@ -16,7 +16,7 @@ IBI      I = Iron Ingot
 ## 3. Open it
 
 Press **B**, or right-click the pack in your hand. The key is rebindable under Options → Controls in
-its own **BeaconPack** category, and it finds the pack wherever it is — including one worn in a
+its own **Portable Beacons** category, and it finds the pack wherever it is — including one worn in a
 Curios slot. You get the pack's own screen:
 your inventory at the bottom, the effect cases at the top, and tabs down the right-hand side.
 

@@ -55,4 +55,4 @@ This can be turned off with [`free_while_near_beacon`](Configuration).
 ## Effect icons
 
 Icons come from the vanilla effect atlas, so anything registered displays correctly — vanilla,
-another mod's, or datapack-added — with no texture needed from BeaconPack.
+another mod's, or datapack-added — with no texture needed from Portable Beacons.

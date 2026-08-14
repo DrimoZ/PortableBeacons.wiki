@@ -1,21 +1,21 @@
 # Datapack guide
 
-Almost everything in BeaconPack is a datapack entry: which effects a pack may project, what they
+Almost everything in Portable Beacons is a datapack entry: which effects a pack may project, what they
 cost, what augments do, what each tier is worth, and what burns as fuel. The mod ships its own
 content through exactly the mechanism described here — there is no private path.
 
 Files go under your own namespace:
 
 ```
-data/<your_namespace>/beaconpack/effect/<name>.json
-data/<your_namespace>/beaconpack/augment/<name>.json
-data/<your_namespace>/beaconpack/tier/<name>.json
-data/<your_namespace>/beaconpack/fuel/<name>.json
+data/<your_namespace>/portablebeacons/effect/<name>.json
+data/<your_namespace>/portablebeacons/augment/<name>.json
+data/<your_namespace>/portablebeacons/tier/<name>.json
+data/<your_namespace>/portablebeacons/fuel/<name>.json
 ```
 
-The folder is `beaconpack/<registry>` because these are datapack registries, so the path is
+The folder is `portablebeacons/<registry>` because these are datapack registries, so the path is
 `data/<namespace>/<registry namespace>/<registry path>/`. Since all four registries live in the
-`beaconpack` namespace, that middle segment is always `beaconpack`.
+`portablebeacons` namespace, that middle segment is always `portablebeacons`.
 
 > **A typo makes an entry vanish, it does not crash.** A file that fails to parse is dropped with a
 > message in the log and nothing else — the symptom in game is an effect missing from the picker.
@@ -26,7 +26,7 @@ The folder is `beaconpack/<registry>` because these are datapack registries, so 
 ## `effect` — what a pack may project
 
 ```json
-// data/mypack/beaconpack/effect/fire_resistance.json
+// data/mypack/portablebeacons/effect/fire_resistance.json
 {
   "effect": "minecraft:fire_resistance",
   "cost": 2.0,
@@ -51,7 +51,7 @@ No icon is needed: effect icons come from the vanilla effect atlas.
 ## `fuel` — what burns
 
 ```json
-// data/mypack/beaconpack/fuel/copper_ingot.json
+// data/mypack/portablebeacons/fuel/copper_ingot.json
 { "item": "minecraft:copper_ingot", "units": 450 }
 ```
 
@@ -65,7 +65,7 @@ An entry must name **exactly one** of `item` and `tag`. Naming both, or neither,
 file is read rather than parsing into something that silently matches nothing.
 
 ```json
-// data/mypack/beaconpack/fuel/steel.json
+// data/mypack/portablebeacons/fuel/steel.json
 { "tag": "c:ingots/steel", "units": 450 }
 ```
 
@@ -84,7 +84,7 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
 ## `tier` — a pack item's base stats
 
 ```json
-// data/mypack/beaconpack/tier/verdant.json
+// data/mypack/portablebeacons/tier/verdant.json
 {
   "level": 3,
   "effect_slots": 2,
@@ -93,8 +93,8 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
   "fuel_capacity": 18000,
   "max_amplifier": 0,
   "effect_pool": [
-    "beaconpack:regeneration",
-    "beaconpack:haste"
+    "portablebeacons:regeneration",
+    "portablebeacons:haste"
   ]
 }
 ```
@@ -123,7 +123,7 @@ add a tier for its own use, but adding an eighth *pack item* needs an addon mod.
 ## `augment` — what slots into a pack
 
 ```json
-// data/mypack/beaconpack/augment/reach.json
+// data/mypack/portablebeacons/augment/reach.json
 {
   "max_tier": 3,
   "color": 5636095,
@@ -161,10 +161,10 @@ by the resolver, so a stack built by command cannot stack two of the same.
 
 ### Getting your augment in game
 
-Augments are all one item, `beaconpack:augment`, whose identity comes from a component:
+Augments are all one item, `portablebeacons:augment`, whose identity comes from a component:
 
 ```
-/give @s beaconpack:augment[beaconpack:augment={type:"mypack:reach",tier:2}]
+/give @s portablebeacons:augment[portablebeacons:augment={type:"mypack:reach",tier:2}]
 ```
 
 A recipe produces one the same way:
@@ -179,10 +179,10 @@ A recipe produces one the same way:
   },
   "pattern": ["BAB", "A A", "BAB"],
   "result": {
-    "id": "beaconpack:augment",
+    "id": "portablebeacons:augment",
     "count": 1,
     "components": {
-      "beaconpack:augment": { "type": "mypack:reach", "tier": 2 }
+      "portablebeacons:augment": { "type": "mypack:reach", "tier": 2 }
     }
   }
 }
@@ -196,8 +196,8 @@ impossible.
 
 ## Changing the shipped content
 
-Same mechanism, same file paths, `beaconpack` as the namespace. To retune the standard Speed effect,
-put your own file at `data/beaconpack/beaconpack/effect/speed.json` — later datapacks win, so yours
+Same mechanism, same file paths, `portablebeacons` as the namespace. To retune the standard Speed effect,
+put your own file at `data/portablebeacons/portablebeacons/effect/speed.json` — later datapacks win, so yours
 replaces the shipped one.
 
 To *remove* something, override it with an entry no pack can select, for instance `"min_tier": 4` on
