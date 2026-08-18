@@ -9,7 +9,7 @@ Seven beacon items. Four numbered ones form the upgrade ladder; three themed one
 | Portable Beacon I | 1 | I | — | none | 0 | 1 200 |
 | Portable Beacon II | 1 | I | — | 8 blocks | 1 | 3 600 |
 | Portable Beacon III | 2 | I | Team | 12 blocks | 2 | 10 800 |
-| Portable Beacon IV | 2 | **II** | Team | 16 blocks | 3 | 36 000 |
+| Portable Beacon IV | 2 | **II** | Team | 16 blocks | 4 | 36 000 |
 
 Fuel buffers are in units; one unit is about one second of one basic effect, so Beacon I holds
 twenty minutes and Beacon IV holds ten hours.

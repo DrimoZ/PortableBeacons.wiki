@@ -12,8 +12,12 @@ either.
 | Beacon I | 0 |
 | Beacon II | 1 |
 | Beacon III | 2 |
-| Beacon IV | 3 |
+| Beacon IV | 4 |
 | Cinder / Void / Tidal | 2 |
+
+There are **twelve** augments and at most four slots, so the question is never "which do I want" but
+"which four". Seven of them are pure gains; the other five buy one thing by spending another, and
+those are the ones worth thinking about.
 
 Each augment exists in one to three tiers of its own, crafted separately — a tier III Range is not
 built from a tier II one.
@@ -213,6 +217,114 @@ amount.
 
 ---
 
+# The trade-off augments
+
+The seven above are pure gains — the only cost is the slot. These five each spend one stat to buy
+another, so they compete with the plain ones instead of queueing behind them.
+
+None of them needed new code. An augment entry may carry several operations, and the resolver clamps
+every stat it produces, so penalties have always been expressible: a `mul_fuel` above 1 raises the
+bill, a negative `add_range` shortens the reach. Your own datapack can do the same.
+
+---
+
+## Overdrive
+
+**What it does.** Raises the level ceiling further than Amplification, and charges for it twice.
+
+| Augment tier | Level ceiling | Fuel |
+|---|---|---|
+| I | +1 | ×1.6 |
+| II | +2 | ×2.4 |
+
+**How to use it.** Overdrive II on a Beacon IV reaches level III on any effect that allows it — the
+same place Amplification reaches — but it gets there in one augment tier rather than needing the
+beacon to grant level II first. The catch is that the fuel multiplier applies to the *whole* beacon,
+not just the effect you raised.
+
+Pairs badly with a beacon running several effects, and well with one running a single expensive one.
+
+**Configuring.** `augment/overdrive.json`, operations `add_amplifier` and `mul_fuel`.
+
+---
+
+## Projector
+
+**What it does.** Buys a large aura at the cost of the fuel buffer.
+
+| Augment tier | Range | Buffer |
+|---|---|---|
+| I | +10 blocks | ×0.5 |
+| II | +18 blocks | ×0.35 |
+
+**How to use it.** Projector II on a Beacon IV reaches 34 blocks — further than any Range augment —
+but leaves it holding barely a third of its buffer, which means refuelling far more often and being
+unable to accept the densest fuels at all. See [Capacity](#capacity) for why a small buffer refuses
+whole items.
+
+Worth it for a fixed camp where fuel is at hand. Painful on the move.
+
+**Configuring.** `augment/projector.json`, operations `add_range` and `mul_capacity`.
+
+---
+
+## Miser
+
+**What it does.** Halves the running cost, and halves what the beacon can hold.
+
+| Augment tier | Fuel | Buffer |
+|---|---|---|
+| I | ×0.55 | ×0.5 |
+| II | ×0.4 | ×0.35 |
+
+**How to use it.** Cheaper per second than Efficiency at the same tier, but the buffer penalty means
+topping up constantly and losing access to dense fuel. It is the augment for someone who has plenty
+of iron and no netherite.
+
+**Configuring.** `augment/miser.json`, operations `mul_fuel` and `mul_capacity`.
+
+---
+
+## Reservoir
+
+**What it does.** The opposite trade: an enormous buffer for a slightly higher bill.
+
+| Augment tier | Buffer | Fuel |
+|---|---|---|
+| I | ×5 | ×1.2 |
+| II | ×8 | ×1.35 |
+
+**How to use it.** A Beacon IV with Reservoir II holds 288 000 units — days of running — and accepts
+any fuel however dense. The 35% surcharge is the price of never thinking about it again.
+
+This is the augment that makes a beacon something you set up rather than something you tend.
+
+**Configuring.** `augment/reservoir.json`, operations `mul_capacity` and `mul_fuel`.
+
+---
+
+## Herald
+
+**What it does.** Reaches further up the sharing ladder than Attunement, and charges every second
+for it.
+
+| Augment tier | Aura ranks | Fuel |
+|---|---|---|
+| I | +2 | ×1.8 |
+| II | +3 | ×2.2 |
+
+**How to use it.** Herald I takes a Beacon III or IV straight from Team to *Allies and Pets* — two
+ranks in one augment tier, where Attunement needs its own tier II for the same. So Herald is cheaper
+to craft and far more expensive to run.
+
+The comparison is the point: Attunement is the patient choice, Herald the impatient one. On a
+Beacon II, which shares nothing on its own, Herald I unlocks Allies immediately.
+
+**Configuring.** `augment/herald.json`, operations `unlock_aura` and `mul_fuel`. See
+[Attunement](#attunement) for how ranks and `aura_rank` work.
+
+---
+
 ## Crafting
 
 Every augment is the same item — its identity comes from a component — so they all share a shape,
@@ -251,6 +363,11 @@ BEB
 | Capacity | Block of Gold | III |
 | Attunement | Echo Shard | II |
 | Discretion | Phantom Membrane | II |
+| Overdrive | Blaze Powder | II |
+| Projector | End Rod | II |
+| Miser | Emerald | II |
+| Reservoir | Block of Copper | II |
+| Herald | Goat Horn | II |
 
 ---
 

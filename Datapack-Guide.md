@@ -104,7 +104,7 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
 |---|---|---|---|
 | `level` | int 1–4 | **required** | Used for ordering and for every `min_tier` check. |
 | `effect_slots` | int 0–9 | **required** | How many effects may be configured. |
-| `augment_slots` | int 0–3 | **required** | How many of the three drawn augment slots are unlocked. |
+| `augment_slots` | int 0–4 | **required** | How many augment slots are unlocked, of the four the beacon has. |
 | `base_range` | double | **required** | Aura radius in blocks. Ignored by effects set to `self`. |
 | `fuel_capacity` | int | **required** | Internal buffer, in fuel units. |
 | `max_amplifier` | int 0–3 | `0` | Highest amplifier without an Amplification augment. |
@@ -115,6 +115,11 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
 adds to it. Set it to `3` and the beacon shares with everything from the start; leave it at `0` and
 sharing has to be earned with an augment. The shipped tiers use `0` for Beacons I and II and `1` for
 everything else, so that Attunement always has something left to unlock.
+
+**Changing `augment_slots` is safe on a live world.** It says how many slots are *usable*; the
+container itself is a fixed size decided by the mod, and fuel sits in the first slot with augments
+after it. Lowering the number on a beacon that already holds augments leaves them in place but
+locked — raise it again and they come back. Nothing is destroyed and nothing shifts.
 
 **An empty `effect_pool` means "anything the effect registry allows".** That is what you get for
 free, but every shipped tier declares one explicitly so a themed beacon cannot quietly inherit the
@@ -142,10 +147,14 @@ add a tier for its own use, but adding an eighth *beacon item* needs an addon mo
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `max_tier` | int 1–3 | `3` | Highest tier this augment exists in. |
+| `max_tier` | int 1–3 | `3` | Highest tier this augment exists in. Values shorter than this clamp to the last entry. |
 | `color` | int | `0xFFFFFF` | Tint applied to the augment texture. Alpha is forced opaque at render time. |
-| `model_data` | int | `0` | Selects a model override so the augment gets its own glyph. `0` falls back to the generic gem. |
 | `operations` | list | **required** | What it changes. |
+
+A datapack augment draws as the generic tinted gem. Glyphs are selected by the augment's **registry
+key**, so giving yours its own shape means shipping a model that names it — there is no number to
+claim. (Older versions used a `model_data` integer for this; it is ignored now, and a file that
+still carries one loads fine.)
 
 Each operation carries **one value per augment tier**, so "Reach I/II/III" stays a single file.
 Values shorter than `max_tier` clamp to the last entry.
