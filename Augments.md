@@ -15,9 +15,9 @@ either.
 | Beacon IV | 4 |
 | Cinder / Void / Tidal | 2 |
 
-There are **twelve** augments and at most four slots, so the question is never "which do I want" but
-"which four". Seven of them are pure gains; the other five buy one thing by spending another, and
-those are the ones worth thinking about.
+There are **fourteen** augments and at most four slots, so the question is never "which do I want"
+but "which four". Seven are pure gains — the only cost is the slot. The other seven give something
+up, and those are the ones worth thinking about.
 
 Each augment exists in one to three tiers of its own, crafted separately — a tier III Range is not
 built from a tier II one.
@@ -217,111 +217,150 @@ amount.
 
 ---
 
-# The trade-off augments
+# Augments that change the economy
 
-The seven above are pure gains — the only cost is the slot. These five each spend one stat to buy
-another, so they compete with the plain ones instead of queueing behind them.
+The seven above are pure gains — the only cost is the slot, so the only question is which you lack
+room for. The seven below each give something up, and they are where the decisions live.
 
-None of them needed new code. An augment entry may carry several operations, and the resolver clamps
-every stat it produces, so penalties have always been expressible: a `mul_fuel` above 1 raises the
-bill, a negative `add_range` shortens the reach. Your own datapack can do the same.
-
----
-
-## Overdrive
-
-**What it does.** Raises the level ceiling further than Amplification, and charges for it twice.
-
-| Augment tier | Level ceiling | Fuel |
-|---|---|---|
-| I | +1 | ×1.6 |
-| II | +2 | ×2.4 |
-
-**How to use it.** Overdrive II on a Beacon IV reaches level III on any effect that allows it — the
-same place Amplification reaches — but it gets there in one augment tier rather than needing the
-beacon to grant level II first. The catch is that the fuel multiplier applies to the *whole* beacon,
-not just the effect you raised.
-
-Pairs badly with a beacon running several effects, and well with one running a single expensive one.
-
-**Configuring.** `augment/overdrive.json`, operations `add_amplifier` and `mul_fuel`.
+Four of them work on levers the plain augments never touch: what sharing costs, whether an effect is
+charged at all, and whether you are standing still. Three combine several gains across different
+axes for one cost, so what they really buy back is **a slot** — the scarcest thing a beacon has.
 
 ---
 
-## Projector
+## Communion
 
-**What it does.** Buys a large aura at the cost of the fuel buffer.
+**What it does.** Makes sharing cheaper without making anything else cheaper.
 
-| Augment tier | Range | Buffer |
+| Augment tier | Sharing surcharge | All fuel |
 |---|---|---|
-| I | +10 blocks | ×0.5 |
-| II | +18 blocks | ×0.35 |
+| I | ×0.5 | ×1.35 |
+| II | ×0.3 | ×1.5 |
 
-**How to use it.** Projector II on a Beacon IV reaches 34 blocks — further than any Range augment —
-but leaves it holding barely a third of its buffer, which means refuelling far more often and being
-unable to accept the densest fuels at all. See [Capacity](#capacity) for why a small buffer refuses
-whole items.
+**How to use it.** Sharing normally costs a surcharge on top of the effect: ×1.7 for Team, ×2.0 for
+Allies, ×2.4 for Allies and Pets. Communion scales **only that surcharge**. At tier I, Allies costs
++50% instead of +100%; at tier II, +30%.
 
-Worth it for a fixed camp where fuel is at hand. Painful on the move.
+The counterweight is that everything gets dearer, including what you keep to yourself. So Communion
+is worth it on a beacon that shares most of what it runs, and actively bad on one that shares
+nothing.
 
-**Configuring.** `augment/projector.json`, operations `add_range` and `mul_capacity`.
+This is the only augment that makes a *strategy* affordable rather than a number bigger. Before it,
+nothing in the mod modulated the cost of sharing at all.
+
+**Configuring.** `augment/communion.json`, operations `mul_aura_cost` and `mul_fuel`.
 
 ---
 
-## Miser
+## Wellspring
 
-**What it does.** Halves the running cost, and halves what the beacon can hold.
+**What it does.** Runs one effect for nothing.
 
-| Augment tier | Fuel | Buffer |
+| Augment tier | Free effects | All other fuel |
 |---|---|---|
-| I | ×0.55 | ×0.5 |
-| II | ×0.4 | ×0.35 |
+| I | 1 | ×1.6 |
 
-**How to use it.** Cheaper per second than Efficiency at the same tier, but the buffer penalty means
-topping up constantly and losing access to dense fuel. It is the augment for someone who has plenty
-of iron and no netherite.
+**How to use it.** The free slot always covers your **most expensive** effect, whichever that is —
+not the first one you configured. That is deliberate: taking them in configured order would make the
+augment worth whatever order you happened to set things up in, which is not a decision, just a thing
+to get right or wrong without being told.
 
-**Configuring.** `augment/miser.json`, operations `mul_fuel` and `mul_capacity`.
+So Wellspring rewards one very expensive effect alongside cheap ones. A Regeneration III shared with
+allies, free, while two self-only buffs pay a 60% surcharge, is a good trade. Three effects of equal
+cost is a bad one.
+
+The covered effect says *free* in the info panel instead of showing a share of the bill.
+
+**Configuring.** `augment/wellspring.json`, operations `free_effect_slot` and `mul_fuel`.
 
 ---
 
-## Reservoir
+## Wayfarer
 
-**What it does.** The opposite trade: an enormous buffer for a slightly higher bill.
+**What it does.** Cheap while you travel, expensive while you stop.
 
-| Augment tier | Buffer | Fuel |
+| Augment tier | While moving | Standing still |
 |---|---|---|
-| I | ×5 | ×1.2 |
-| II | ×8 | ×1.35 |
+| I | ×0.5 | ×1.6 |
+| II | ×0.35 | ×1.9 |
 
-**How to use it.** A Beacon IV with Reservoir II holds 288 000 units — days of running — and accepts
-any fuel however dense. The 35% surcharge is the price of never thinking about it again.
+**How to use it.** The beacon for expeditions — mining trips, long overland journeys, anything where
+you are rarely stationary. Stop to build and it turns against you.
 
-This is the augment that makes a beacon something you set up rather than something you tend.
+The movement check is deliberately coarse: horizontal movement only, above a threshold well clear of
+the drift a standing player produces. An augment that pays differently for moving and standing must
+not flicker because someone shifted their feet.
 
-**Configuring.** `augment/reservoir.json`, operations `mul_capacity` and `mul_fuel`.
+**Configuring.** `augment/wayfarer.json`, operations `mul_cost_moving` and `mul_cost_still`.
 
 ---
 
-## Herald
+## Sentinel
 
-**What it does.** Reaches further up the sharing ladder than Attunement, and charges every second
-for it.
+**What it does.** The exact opposite of Wayfarer.
 
-| Augment tier | Aura ranks | Fuel |
+| Augment tier | Standing still | While moving |
 |---|---|---|
-| I | +2 | ×1.8 |
-| II | +3 | ×2.2 |
+| I | ×0.5 | ×1.6 |
+| II | ×0.35 | ×1.9 |
 
-**How to use it.** Herald I takes a Beacon III or IV straight from Team to *Allies and Pets* — two
-ranks in one augment tier, where Attunement needs its own tier II for the same. So Herald is cheaper
-to craft and far more expensive to run.
+**How to use it.** The beacon for a base, a farm, a defended position — anywhere you set up and stay.
+It is the pair to Wayfarer rather than a variant of it: same magnitudes, opposite condition, and no
+beacon can usefully carry both.
 
-The comparison is the point: Attunement is the patient choice, Herald the impatient one. On a
-Beacon II, which shares nothing on its own, Herald I unlocks Allies immediately.
+**Configuring.** `augment/sentinel.json`, operations `mul_cost_still` and `mul_cost_moving`.
 
-**Configuring.** `augment/herald.json`, operations `unlock_aura` and `mul_fuel`. See
-[Attunement](#attunement) for how ranks and `aura_rank` work.
+---
+
+## Vanguard
+
+**What it does.** Range and reach in one slot.
+
+| Augment tier | Range | Sharing | Fuel |
+|---|---|---|---|
+| I | +12 blocks | +1 rank | ×1.9 |
+
+**How to use it.** It does what a Range III and an Attunement I do together — for one slot instead of
+two, and a permanent 90% surcharge. On a Beacon II, which has exactly one augment slot, it is the
+only way to get both at all.
+
+**Configuring.** `augment/vanguard.json`, operations `add_range`, `unlock_aura` and `mul_fuel`.
+
+---
+
+## Prism
+
+**What it does.** More effects and stronger ones, in one slot.
+
+| Augment tier | Effect slots | Level ceiling | Fuel |
+|---|---|---|---|
+| I | +1 | +1 | ×2.2 |
+
+**How to use it.** Focus and Amplification in a single slot, at more than double the running cost.
+The surcharge applies to every effect, and you have just added one — so Prism is the most expensive
+augment in the mod by some distance, and worth it only when a slot matters more than fuel does.
+
+**Configuring.** `augment/prism.json`, operations `add_effect_slot`, `add_amplifier` and `mul_fuel`.
+
+---
+
+## Recluse
+
+**What it does.** Three advantages for one hard restriction.
+
+| Augment tier | Fuel | Buffer | Particles | Sharing |
+|---|---|---|---|---|
+| I | ×0.35 | ×3 | hidden | **−2 ranks** |
+
+**How to use it.** This is the solo build. A third of the running cost, three times the buffer, and
+no particle swirl — in exchange for losing two ranks of sharing, which on most beacons means *Self
+only* and nothing else offered.
+
+It is the one augment that takes something away outright rather than charging for it, and the one
+that defines how you play rather than how much of something you have.
+
+**Configuring.** `augment/recluse.json`, operations `mul_fuel`, `mul_capacity`, `hide_effects` and a
+negative `unlock_aura`. The aura rank floors at 0, so *Self* is never taken away.
 
 ---
 
@@ -363,11 +402,13 @@ BEB
 | Capacity | Block of Gold | III |
 | Attunement | Echo Shard | II |
 | Discretion | Phantom Membrane | II |
-| Overdrive | Blaze Powder | II |
-| Projector | End Rod | II |
-| Miser | Emerald | II |
-| Reservoir | Block of Copper | II |
-| Herald | Goat Horn | II |
+| Communion | Goat Horn | II |
+| Wellspring | Nautilus Shell | I |
+| Wayfarer | Rabbit's Foot | II |
+| Sentinel | Shield | II |
+| Vanguard | End Rod | I |
+| Prism | Amethyst Cluster | I |
+| Recluse | Sculk Sensor | I |
 
 ---
 

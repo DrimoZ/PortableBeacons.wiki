@@ -43,8 +43,18 @@ The folder is `portablebeacons/<registry>` because these are datapack registries
 | `min_tier` | int 1–4 | `1` | Lowest beacon tier allowed to select it. |
 | `amplifier_cost_multiplier` | double | `2.0` | Cost factor per amplifier level above 0. |
 
-Cost at runtime is `cost × amplifier_cost_multiplier^amplifier × aura multiplier`, where the aura
-multipliers are `self` 1.0, `team` 1.7, `allies` 2.0, `allies_and_pets` 2.4.
+Cost at runtime is
+
+```
+cost × amplifier_cost_multiplier ^ amplifier × sharing surcharge × range factor
+```
+
+where the sharing surcharge is `self` 1.0, `team` 1.7, `allies` 2.0, `allies_and_pets` 2.4, and the
+range factor is `1 + range / 64` for shared effects only. The beacon's own `mul_fuel` and its
+movement multiplier then apply to the whole bill.
+
+Only the part of the surcharge *above* 1.0 is what `mul_aura_cost` scales — so an augment can make
+sharing cheaper without touching what an effect costs you.
 
 No icon is needed: effect icons come from the vanilla effect atlas.
 
@@ -103,7 +113,7 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `level` | int 1–4 | **required** | Used for ordering and for every `min_tier` check. |
-| `effect_slots` | int 0–9 | **required** | How many effects may be configured. |
+| `effect_slots` | int 0–5 | **required** | How many effects may be configured. Five is the ceiling: the screen lays out that many, and an effect past it would be charged and invisible. Augments count toward the same limit. |
 | `augment_slots` | int 0–4 | **required** | How many augment slots are unlocked, of the four the beacon has. |
 | `base_range` | double | **required** | Aura radius in blocks. Ignored by effects set to `self`. |
 | `fuel_capacity` | int | **required** | Internal buffer, in fuel units. |
@@ -166,8 +176,19 @@ Values shorter than `max_tier` clamp to the last entry.
 | `add_amplifier` | Raises the reachable amplifier. |
 | `mul_fuel` | Multiplies fuel cost — use values below 1.0 to make it cheaper. |
 | `mul_capacity` | Multiplies the fuel buffer. |
-| `unlock_aura` | Adds to the beacon's `aura_rank`, unlocking wider sharing. |
+| `unlock_aura` | Adds to the beacon's `aura_rank`, unlocking wider sharing. A negative value takes ranks away; the result floors at 0, so *Self* can never be removed. |
 | `hide_effects` | `1` hides the particle swirl, `2` also hides the status icon. |
+| `mul_aura_cost` | Multiplies **the sharing surcharge alone**, leaving what an effect costs you unchanged. |
+| `free_effect_slot` | Runs this many effects for nothing — always the dearest ones, so the value does not depend on the order they were configured in. |
+| `mul_cost_moving` | Multiplies cost while the carrier is travelling. |
+| `mul_cost_still` | Multiplies cost while the carrier is stationary. |
+
+The last four are the levers that change *which strategy is affordable* rather than how much of a
+stat you have. `mul_aura_cost` in particular is the only thing in the mod that modulates the price
+of sharing, which is otherwise fixed by the mode.
+
+Movement is judged coarsely — horizontal only, above a threshold well clear of the drift a standing
+player produces — so an augment that pays differently for the two cannot flicker between them.
 
 `hide_effects` is the one operation whose value names a behaviour instead of scaling one, so it is
 read as a threshold and the highest value wins rather than summing.
