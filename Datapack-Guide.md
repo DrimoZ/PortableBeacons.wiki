@@ -147,7 +147,7 @@ add a tier for its own use, but adding an eighth *beacon item* needs an addon mo
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `max_tier` | int 1–3 | `3` | Highest tier this augment exists in. Values shorter than this clamp to the last entry. |
+| `max_tier` | int 1–3 | `3` | Highest tier this augment exists in. |
 | `color` | int | `0xFFFFFF` | Tint applied to the augment texture. Alpha is forced opaque at render time. |
 | `operations` | list | **required** | What it changes. |
 
