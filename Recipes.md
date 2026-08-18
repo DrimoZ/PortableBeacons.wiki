@@ -2,9 +2,9 @@
 
 Every recipe unlocks in the vanilla recipe book, so they show up as you gather the ingredients.
 
-## Packs
+## Beacons
 
-Each tier consumes the previous pack, so upgrading wastes nothing. Every tier also consumes a
+Each tier consumes the previous beacon, so upgrading wastes nothing. Every tier also consumes a
 Beacon.
 
 **Portable Beacon I**
@@ -39,7 +39,7 @@ NPN      S = Nether Star     N = Netherite Ingot
  B       P = Portable Beacon III B = Beacon
 ```
 
-## Themed packs
+## Themed beacons
 
 All three branch off Portable Beacon II and share one shape:
 
@@ -49,7 +49,7 @@ MPM      P = Portable Beacon II  B = Beacon
  B 
 ```
 
-| Pack | C | M |
+| Beacon | C | M |
 |---|---|---|
 | Cinder Beacon | Blaze Rod | Magma Cream |
 | Void Beacon | Dragon's Breath | Eye of Ender |

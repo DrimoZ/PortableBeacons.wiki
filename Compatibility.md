@@ -2,13 +2,14 @@
 
 ## Curios — supported
 
-Optional. With Curios installed, a pack worn in the **charm** slot works exactly like one carried in
+Optional. With Curios installed, a beacon worn in the **charm** slot works exactly like one carried in
 your inventory. The binding ships with the mod, so nothing needs configuring.
 
-A pack in your inventory still wins if you somehow carry two — that keeps behaviour unchanged for
-anyone who already played without Curios.
+**A worn beacon wins** if you somehow carry two. A beacon you deliberately equipped should beat one
+that merely happens to be in your bag — the other way round made a worn beacon look broken, with
+nothing on screen to explain why.
 
-The binding is additive, so a modpack can move packs to a different slot with its own datapack
+The binding is additive, so a modpack can move beacons to a different slot with its own datapack
 without fighting the shipped one.
 
 Without Curios installed, none of that code is ever touched. It is a genuine soft dependency, not a
@@ -52,16 +53,16 @@ another mod's effect is [one datapack file](Datapack-Guide).
 
 **NeoForge 1.21.1** only, for now. The mod's arithmetic and data model are kept in a layer with no
 dependency on rendering, packets or data components, so a port to another 1.21.x — or a backport to
-1.20.1 — is mostly a matter of rewriting how the pack's state is stored.
+1.20.1 — is mostly a matter of rewriting how the beacon's state is stored.
 
 Ports are deliberately not being done before the first release has been in players' hands for a
 while: every extra branch multiplies the bug reports, and those have not started yet.
 
 ## Servers
 
-The mod is required on both sides. All the arithmetic runs server-side and the pack screen is a real
-container menu, so a client cannot grant itself effects its pack does not allow — every action is
-re-checked on the server against the pack's tier, its effect pool, the amplifier cap and the aura
+The mod is required on both sides. All the arithmetic runs server-side and the beacon screen is a real
+container menu, so a client cannot grant itself effects its beacon does not allow — every action is
+re-checked on the server against the beacon's tier, its effect pool, the amplifier cap and the aura
 mode.
 
 Its four options are a [server config](Configuration), synced to clients on join, so your rules

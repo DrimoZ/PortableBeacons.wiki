@@ -2,8 +2,8 @@
 
 *Playing*
 - [Getting Started](Getting-Started)
-- [Packs and Tiers](Packs-and-Tiers)
-- [The Pack Screen](The-Pack-Screen)
+- [Beacons and Tiers](Beacons-and-Tiers)
+- [The Beacon Screen](The-Beacon-Screen)
 - [Effects](Effects)
 - [Augments](Augments)
 - [Fuel](Fuel)

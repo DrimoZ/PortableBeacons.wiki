@@ -11,11 +11,11 @@ defined in datapacks rather than in code.
 
 ## What it is
 
-A Portable Beacon sitting in your inventory projects beacon effects on you, and — from tier II up — on
-people around you. Which effects, how far, how strong, and what it costs are configured in the
-pack's own screen.
+A Portable Beacon sitting in your inventory projects beacon effects on you, and — once it can share —
+on people around you. Which effects, how far, how strong, how widely and what it costs are all
+configured in the beacon's own screen.
 
-It is deliberately not a beacon replacement. Every pack tier consumes a Beacon block in its recipe,
+It is deliberately not a beacon replacement. Every beacon tier consumes a Beacon block in its recipe,
 and the aura ranges stay well below the block's 20–50 blocks: a beacon that follows you is worth
 much more than a fixed one at equal reach.
 
@@ -23,15 +23,15 @@ much more than a fixed one at equal reach.
 
 | | |
 |---|---|
-| **[Getting Started](Getting-Started)** | Craft your first pack and turn it on. |
-| **[Packs and Tiers](Packs-and-Tiers)** | What each of the seven packs is worth. |
-| **[The Pack Screen](The-Pack-Screen)** | Every control, and what the meters mean. |
+| **[Getting Started](Getting-Started)** | Craft your first beacon and turn it on. |
+| **[Beacons and Tiers](Beacons-and-Tiers)** | What each of the seven beacons is worth. |
+| **[The Beacon Screen](The-Beacon-Screen)** | Every control, and what the meters mean. |
 | **[Effects](Effects)** | The twelve shipped effects, their cost and tier. |
 | **[Augments](Augments)** | The seven augments and their tiers. |
 | **[Fuel](Fuel)** | What burns, for how long, and how to turn it off. |
 | **[Recipes](Recipes)** | Every recipe in one place. |
 
-## For server owners and pack authors
+## For server owners and beacon authors
 
 | | |
 |---|---|

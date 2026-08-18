@@ -1,6 +1,6 @@
 # Datapack guide
 
-Almost everything in Portable Beacons is a datapack entry: which effects a pack may project, what they
+Almost everything in Portable Beacons is a datapack entry: which effects a beacon may project, what they
 cost, what augments do, what each tier is worth, and what burns as fuel. The mod ships its own
 content through exactly the mechanism described here — there is no private path.
 
@@ -23,7 +23,7 @@ The folder is `portablebeacons/<registry>` because these are datapack registries
 
 ---
 
-## `effect` — what a pack may project
+## `effect` — what a beacon may project
 
 ```json
 // data/mypack/portablebeacons/effect/fire_resistance.json
@@ -40,7 +40,7 @@ The folder is `portablebeacons/<registry>` because these are datapack registries
 | `effect` | mob effect id | **required** | The projected effect. Any registered effect works — vanilla, another mod's, or datapack-added. |
 | `cost` | double | `1.0` | Fuel units per second at amplifier 0, self only. One unit ≈ one second of a basic effect. |
 | `max_amplifier` | int 0–3 | `0` | Highest level this may be raised to. `0` means level I only. |
-| `min_tier` | int 1–4 | `1` | Lowest pack tier allowed to select it. |
+| `min_tier` | int 1–4 | `1` | Lowest beacon tier allowed to select it. |
 | `amplifier_cost_multiplier` | double | `2.0` | Cost factor per amplifier level above 0. |
 
 Cost at runtime is `cost × amplifier_cost_multiplier^amplifier × aura multiplier`, where the aura
@@ -73,15 +73,15 @@ An item named directly beats one matched through a tag, so you can price a singl
 having to exclude it from whatever convention tag it belongs to.
 
 For scale, the shipped values are iron 300, gold 900, emerald 1800, diamond 3600 and netherite
-28800 — five minutes to eight hours of one basic effect. A tier IV pack's buffer holds 36000.
+28800 — five minutes to eight hours of one basic effect. A tier IV beacon's buffer holds 36000.
 
 A registry rather than a tag, because a tag can say "this is fuel" but cannot carry a per-item
 value, and hardcoding the values would undo the point of the rest being data-driven.
 
-The pack refuses an item its buffer cannot hold whole, rather than burning most of a netherite
+The beacon refuses an item its buffer cannot hold whole, rather than burning most of a netherite
 ingot for a small top-up — which is what gives the Capacity augment a purpose.
 
-## `tier` — a pack item's base stats
+## `tier` — a beacon item's base stats
 
 ```json
 // data/mypack/portablebeacons/tier/verdant.json
@@ -92,6 +92,7 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
   "base_range": 12.0,
   "fuel_capacity": 18000,
   "max_amplifier": 0,
+  "aura_rank": 1,
   "effect_pool": [
     "portablebeacons:regeneration",
     "portablebeacons:haste"
@@ -107,20 +108,26 @@ ingot for a small top-up — which is what gives the Capacity augment a purpose.
 | `base_range` | double | **required** | Aura radius in blocks. Ignored by effects set to `self`. |
 | `fuel_capacity` | int | **required** | Internal buffer, in fuel units. |
 | `max_amplifier` | int 0–3 | `0` | Highest amplifier without an Amplification augment. |
+| `aura_rank` | int 0–3 | `0` | How widely it shares without an Attunement augment: `0` self, `1` team, `2` allies, `3` allies and pets. |
 | `effect_pool` | list of effect ids | `[]` | Which effects this tier accepts. |
 
+**`aura_rank` is the whole sharing gate.** A beacon offers every mode up to its rank, and Attunement
+adds to it. Set it to `3` and the beacon shares with everything from the start; leave it at `0` and
+sharing has to be earned with an augment. The shipped tiers use `0` for Beacons I and II and `1` for
+everything else, so that Attunement always has something left to unlock.
+
 **An empty `effect_pool` means "anything the effect registry allows".** That is what you get for
-free, but every shipped tier declares one explicitly so a themed pack cannot quietly inherit the
+free, but every shipped tier declares one explicitly so a themed beacon cannot quietly inherit the
 standard list when someone adds a new effect.
 
 Keep ranges modest. The vanilla beacon reaches 20–50 blocks; a beacon that follows you is worth far
 more than a fixed one at equal reach, and the shipped tiers top out at 16 for that reason.
 
-A tier entry alone does not create an item — the four numbered packs and the three themed ones are
+A tier entry alone does not create an item — the four numbered beacons and the three themed ones are
 registered in code, each pointing at a tier entry. A datapack can retune any of those seven, and can
-add a tier for its own use, but adding an eighth *pack item* needs an addon mod.
+add a tier for its own use, but adding an eighth *beacon item* needs an addon mod.
 
-## `augment` — what slots into a pack
+## `augment` — what slots into a beacon
 
 ```json
 // data/mypack/portablebeacons/augment/reach.json
@@ -150,13 +157,13 @@ Values shorter than `max_tier` clamp to the last entry.
 | `add_amplifier` | Raises the reachable amplifier. |
 | `mul_fuel` | Multiplies fuel cost — use values below 1.0 to make it cheaper. |
 | `mul_capacity` | Multiplies the fuel buffer. |
-| `unlock_aura` | Adds to the effective tier when checking aura modes, unlocking wider sharing. |
+| `unlock_aura` | Adds to the beacon's `aura_rank`, unlocking wider sharing. |
 | `hide_effects` | `1` hides the particle swirl, `2` also hides the status icon. |
 
 `hide_effects` is the one operation whose value names a behaviour instead of scaling one, so it is
 read as a threshold and the highest value wins rather than summing.
 
-Only one augment **of each type** may go in a pack at a time. That is enforced both by the slot and
+Only one augment **of each type** may go in a beacon at a time. That is enforced both by the slot and
 by the resolver, so a stack built by command cannot stack two of the same.
 
 ### Getting your augment in game
@@ -200,8 +207,8 @@ Same mechanism, same file paths, `portablebeacons` as the namespace. To retune t
 put your own file at `data/portablebeacons/portablebeacons/effect/speed.json` — later datapacks win, so yours
 replaces the shipped one.
 
-To *remove* something, override it with an entry no pack can select, for instance `"min_tier": 4` on
-a tier-3-only pool. Packs already carrying an effect whose entry disappears drop it cleanly the next
+To *remove* something, override it with an entry no beacon can select, for instance `"min_tier": 4` on
+a tier-3-only pool. Beacons already carrying an effect whose entry disappears drop it cleanly the next
 time they tick; existing saves do not break.
 
 ## Checking your work
@@ -211,5 +218,5 @@ restart the server) after editing them, rather than relying on `/reload`. Recipe
 alongside them do follow `/reload` normally.
 
 Watch the log as the world loads: that is where a rejected file reports itself, and it is the only
-place it does. In game, an entry that loaded correctly shows up in the effect picker for any pack
+place it does. In game, an entry that loaded correctly shows up in the effect picker for any beacon
 whose tier allows it.
