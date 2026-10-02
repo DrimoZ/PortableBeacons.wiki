@@ -1,74 +1,58 @@
-# Effects
+## The twelve effects
 
-Twelve effects ship with the mod. `Cost/s` is fuel units per second at level I, kept to yourself.
-
-| Effect | Cost/s | Highest level | Needs beacon | Available on |
+| Effect | Fuel / second at level I | Highest level | Needs | Offered by |
 |---|---|---|---|---|
-| Jump Boost | 0.8 | III | I | numbered beacons, Void |
-| Speed | 1.0 | III | I | numbered beacons, Void |
-| Haste | 1.0 | III | I | numbered beacons, Cinder |
-| Night Vision | 1.2 | I | III | Void, Tidal |
-| Resistance | 1.5 | III | II | numbered beacons, Cinder |
-| Water Breathing | 1.5 | I | III | Tidal |
-| Slow Falling | 1.8 | I | III | Void |
-| Fire Resistance | 2.0 | I | III | Cinder |
-| Strength | 2.0 | III | III | numbered beacons, Cinder |
-| Dolphin's Grace | 2.0 | I | III | Tidal |
-| Regeneration | 3.0 | III | III | numbered beacons |
-| Conduit Power | 3.0 | I | III | Tidal |
+| Speed | 1.0 | V | tier I | all four tiers, Void |
+| Haste | 1.0 | V | tier I | all four tiers, Cinder |
+| Jump Boost | 0.8 | V | tier I | all four tiers, Void |
+| Resistance | 1.5 | IV | tier II | tiers II–IV, Cinder |
+| Strength | 2.0 | V | tier III | tiers III–IV, Cinder |
+| Regeneration | 3.0 | IV | tier III | tiers III–IV |
+| Fire Resistance | 2.0 | I | tier III | Cinder |
+| Night Vision | 1.2 | I | tier III | Void, Tidal |
+| Slow Falling | 1.8 | I | tier III | Void |
+| Water Breathing | 1.5 | I | tier III | Tidal |
+| Conduit Power | 3.0 | I | tier III | Tidal |
+| Dolphin's Grace | 2.0 | I | tier III | Tidal |
 
-"Needs beacon" is the beacon tier required before the effect appears at all. The three themed
-beacons all count as tier III.
+The **highest level** is the effect's own limit. The beacon has a limit too (level I, or II on a tier IV), and Amplification and Prism raise it. You get the lower of the two: Speed V needs a beacon that reaches V.
 
-**Highest level is a ceiling, not a grant.** It is the most that effect will *ever* allow; what you
-can actually select is the lower of that and what your beacon reaches. Beacon IV and Cinder reach
-level II unaided, every other beacon reaches level I, and an
-[Amplification augment](Augments#amplification) adds one more. The six effects capped at level I are
-capped there because a second level of them does nothing in vanilla.
+The list is limited to the vanilla beacon's kind of effects on purpose. A datapack can add any other effect, from the game or from another mod. See [[Datapack Guide]].
 
-The numbered beacons share one pool — Speed, Haste, Jump Boost, Resistance, Strength and
-Regeneration, the vanilla beacon's own list. That is deliberate: an unrestricted pool turns a utility
-mod into a cheat item. Widening it is [a datapack away](Datapack-Guide).
+## Who it reaches
 
-## What an effect actually costs
+Each effect has its own audience, set by the figure in its row.
 
-```
-cost/s  ×  amplifier_cost_multiplier ^ (level - 1)  ×  sharing multiplier  ×  range factor
-```
+| Audience | Reaches | Costs | Sharing rank |
+|---|---|---|---|
+| **You** | only you | ×1 | 0 |
+| **Team** | players on your scoreboard team | ×1.7 | 1 |
+| **Everyone** | every player in range | ×2.0 | 2 |
+| **Everyone and pets** | every player, and your tamed animals | ×2.4 | 3 |
 
-The multiplier defaults to **2.0** and is applied *per level*, so level II doubles the cost and
-level III quadruples it — before sharing is considered at all.
+A beacon offers every audience up to its sharing rank. Tiers I and II start at 0, so they keep everything to you; III, IV and the themed beacons start at 1, your team. **Attunement** (+1 or +2) and **Vanguard** (+1) raise the rank, **Recluse** lowers it by 2. A tier IV with Attunement II reaches everyone and their pets.
 
-| Sharing mode | Multiplier | Reaches |
-|---|---|---|
-| Self | ×1.0 | only you |
-| Team | ×1.7 | players on your scoreboard team |
-| Allies | ×2.0 | every player nearby |
-| Allies and Pets | ×2.4 | nearby players and tamed animals |
+A server can make **Everyone** mean only your team with [`aura_affects_non_team_players`](Configuration).
 
-Which modes a beacon offers depends on its `aura_rank` and on whether it carries an
-[Attunement augment](Augments#attunement) — most beacons must earn anything beyond Self.
+## What it costs
 
-The **range factor** is `1 + range / 64`, and applies only to shared effects; a self-only effect has
-no radius, so range never enters its price.
+A beacon burns fuel units every second, for each effect that is switched on:
 
-Worked example — Speed III shared with allies from a Beacon IV with Range III:
+> **cost of the effect** × **2 per level above I** × **audience** × **range** × **augments**
 
-```
-1.0  ×  2^2  ×  2.0  ×  (1 + 28/64)   =  11.5 units/second
-```
+- **Range** only counts when the effect is shared: ×(1 + range ÷ 64). At 16 blocks, ×1.25.
+- **Augments** are listed on [[Augments]]: Efficiency lowers every cost, Communion lowers only the sharing part, and so on.
+- The server can scale everything with [`fuel_cost_multiplier`](Configuration).
 
-against 1.0 for the same effect at level I kept to yourself. Choosing the level and the audience per
-effect, rather than per beacon, is the main decision the mod asks of you.
+**Example:** Speed II, shared with your team, on a tier IV beacon (16 blocks):
+1.0 × 2 × 1.7 × 1.25 = **4.25 units per second**. A diamond (3,600 units) lasts 14 minutes.
 
-## Effects a real beacon already gives you
+The beacon's screen does this sum for you: hover an effect for its exact cost, and the bar under its name shows its share of the total.
 
-An effect your own beacon is already providing costs nothing — the beacon skips it entirely rather
-than charging you twice. Switch `free_while_near_beacon` off in the
-[config](Configuration) if you would rather it always charged.
+## Standing near a real beacon
 
-## Adding effects
+An effect that a real beacon is already giving you costs nothing: the portable beacon skips it while you stand in range. (The server can turn this off with [`free_while_near_beacon`](Configuration).)
 
-Any registered effect can be added by a datapack — vanilla, from another mod, or one the pack itself
-defines — with no code. Icons come from the vanilla effect atlas, so a new effect shows its
-own icon with no texture work. See the [Datapack Guide](Datapack-Guide).
+## How effects are applied
+
+The beacon refreshes its effects every 2 seconds, with a 13-second duration. The icons never reach the blinking stage, and Night Vision never flickers. When the beacon stops, its effects run out within 13 seconds.

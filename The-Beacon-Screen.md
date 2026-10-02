@@ -1,62 +1,55 @@
-# The Beacon Screen
+Open a beacon by right-clicking it, or press **B** to open the one that is running.
 
-Everything about a beacon is configured in its own screen. Open it by using the beacon in your hand.
+![The beacon screen](images/screen.png)
 
-## Layout
+## The title bar
 
-The main panel holds only what you touch often: the **effect cases** across the top, the **info
-panel** under them, and your inventory below.
+- **The switch** turns the whole beacon on or off. Off, it burns nothing and keeps all its settings.
+- **The light** says what the beacon is actually doing:
 
-Everything you set up once and then leave alone lives in **tabs down the right-hand side**:
-
-| Tab | Holds |
+| Light | Means |
 |---|---|
-| **Power** | The master switch |
-| **Stats** | Resolved range, slots, buffer, and what your augments changed |
-| **Augments** | The augment slots for this beacon |
-| **Fuel** | The fuel slot and the gauge |
+| 🟢 Green | Running |
+| 🟡 Yellow | On, but nothing to do: no effect switched on, or beacons are disabled in this dimension |
+| 🟠 Orange | Running, with less than a minute of fuel left (fuel slot included) |
+| 🔴 Red | Out of fuel. It stays on and starts again by itself when you add fuel |
+| ⚪ Grey | Switched off |
 
-The augment and fuel tabs slide out as drawers. Only the open one is interactive, so a closed
-drawer's slots cannot be clicked by accident.
+## One row per effect
 
-If the server has [turned fuel off](Configuration), the fuel tab is not there at all.
+Each row holds one effect and everything you can set on it:
 
-## Effect cases
+| Part | Left click | Right click |
+|---|---|---|
+| **Icon** | choose the effect | remove it |
+| **Level** (I, II, III…) | one level up, back to I after the highest | one level down |
+| **Figure** | who it reaches: you, your team, everyone, everyone and your pets | |
+| **Switch** | turn this effect on or off, keeping its settings | |
 
-Each case is one configured effect. An empty case opens a **searchable picker** listing only what
-this beacon is allowed to project — type to filter, arrow keys to move, Enter to choose.
+The **bar under the name** is that effect's share of what the beacon burns. The shares of all effects add up to 100%. A green, full bar means the effect is free (see the Wellspring augment).
 
-The picker shows a four-segment meter next to each effect, comparing costs at a glance. Effects your
-beacon cannot take are not padlocked into the list; they are simply not there.
+An empty row shows a **+**: click it to add an effect. A row with a **padlock** needs a better beacon or a Focus augment. With more than five rows, scroll the list with the mouse wheel.
 
-A beacon shows one case per effect slot, plus one empty one — so a tier I beacon shows two, and a
-Focus-augmented tier IV shows four.
+Hover any part of a row for details: the exact cost, the reach, what the next level needs.
 
-## The info panel
+## Fuel
 
-Selecting a case fills the panel below with that effect's details and its three controls:
+The **gauge** on the left is the fuel buffer. The **slot** under it takes fuel items; an empty slot shows the cheapest fuel as a faded hint. Hover the gauge or the slot to see how long it lasts at the current drain. See [[Fuel]].
 
-- **Enabled / disabled** — per effect, independent of the master switch. Keeping Strength configured
-  but off, then turning it on before a fight, avoids both paying for nothing and reconfiguring every
-  time.
-- **Level** — cycles up to whatever your beacon, the effect itself and any Amplification augment
-  allow, whichever is lowest. Doubles the cost each step.
-- **Audience** — Self, Team, Allies or Allies and Pets. What you may pick depends on the beacon and
-  on any [Attunement augment](Augments#attunement); modes it cannot reach are not offered. See
-  [Effects](Effects) for the costs.
+## The tabs
 
-## The power switch
+- **Info** (yellow, left): status, range, total runtime, and the runtime moving and standing still when an augment makes them differ.
+- **Augments** (blue, right): the augment slots. An empty slot shows a faded augment, a locked one a padlock. A slot turns **amber** when its augment raises something that is already at its maximum (Prism on a beacon that already has every slot, for example). See [[Augments]].
 
-The power tab is the master switch, and it always works: wherever you are, whatever else is
-configured, you can stop the drain. Only *changing what the beacon projects* can be restricted, and
-only if the server enables [`require_beacon_to_configure`](Configuration).
+The last tab you opened stays open the next time.
 
-Switching on or off plays the beacon activate / deactivate sound, because the only other signal is a
-small label changing colour.
+## Choosing an effect
 
-## Reading the beacon from outside
+![The effect picker](images/picker.png)
 
-A running beacon **glints** in your inventory, so you can tell it is on without opening it.
+Clicking an icon opens the picker: a grid of every effect this beacon accepts.
 
-Its durability-style bar is the fuel buffer. Hovering it shows the beacon's tier, its configured
-effects, and its remaining runtime. Hold **Shift** for the full detail.
+- **Type** to search.
+- **Arrow keys** move, **Enter** picks, **Escape** closes.
+- The first cell, when the row already has an effect, **removes** it.
+- An effect with a **padlock** needs a higher tier. Hover it to see which.

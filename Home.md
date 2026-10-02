@@ -1,41 +1,52 @@
-# Portable Beacons
+![Portable Beacons](images/banner.png)
 
-Beacon effects in an inventory item. Four tiers, augments you slot in, and a fuel cost — all
-defined in datapacks rather than in code.
+**A beacon you carry. Pick its effects, choose who they reach, and pay for them in fuel.**
 
-**NeoForge 1.21.1** · Java 21 · MIT
+Portable Beacons puts beacon effects in an inventory item. Each beacon has a few effect slots, a few augment slots and a fuel buffer, all set from its own screen. Everything it offers comes from datapack files: effects, tiers, augments and fuels can all be changed or added without code.
 
-[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/portables-beacons) · [Source](https://github.com/DrimoZ/PortableBeacons) · [Issues](https://github.com/DrimoZ/PortableBeacons/issues)
+## The beacons
 
----
+| Beacon | Effects | Max level | Reaches | Range | Augment slots | Fuel buffer |
+|---|---|---|---|---|---|---|
+| Portable Beacon I | 1 | I | you | — | 0 | 20 min |
+| Portable Beacon II | 1 | I | you | 8 blocks | 1 | 1 h |
+| Portable Beacon III | 2 | I | your team | 12 blocks | 2 | 3 h |
+| Portable Beacon IV | 3 | II | your team | 16 blocks | 4 | 10 h |
+| Cinder, Void, Tidal | 2 | I or II | your team | 10–14 blocks | 2 | 3 h |
+| Creative Beacon | 8 | X | everyone, and pets | 64 blocks | 8 | burns nothing |
 
-## What it is
+Buffer times are for one basic effect kept to yourself. Augments raise every number in this table. See [[Beacons]].
 
-A Portable Beacon sitting in your inventory projects beacon effects on you, and — once it can share —
-on people around you. Which effects, how far, how strong, how widely and what it costs are all
-configured in the beacon's own screen.
+## Quick start
 
-It is deliberately not a beacon replacement. Every beacon tier consumes a Beacon block in its recipe,
-and the aura ranges stay well below the block's 20–50 blocks: a beacon that follows you is worth
-much more than a fixed one at equal reach.
+1. Build a vanilla **Beacon**. Every Portable Beacon is crafted from one.
+2. Craft a **Portable Beacon I**: four iron ingots around the Beacon.
+3. Right-click it, or press **B** while it is anywhere in your inventory, to open its screen.
+4. Click the empty row and pick **Speed** or **Haste**.
+5. Put an iron ingot in the fuel slot and flip the switch at the top right. The beacon glints while it runs.
 
-## Start here
+Craft it into the next tier when you are ready: the new beacon keeps its fuel, augments and effects.
 
-| | |
-|---|---|
-| **[Getting Started](Getting-Started)** | Craft your first beacon and turn it on. |
-| **[Beacons and Tiers](Beacons-and-Tiers)** | What each of the seven beacons is worth. |
-| **[The Beacon Screen](The-Beacon-Screen)** | Every control, and what the meters mean. |
-| **[Effects](Effects)** | The twelve shipped effects, their cost and tier. |
-| **[Augments](Augments)** | The seven augments and their tiers. |
-| **[Fuel](Fuel)** | What burns, for how long, and how to turn it off. |
-| **[Recipes](Recipes)** | Every recipe in one place. |
+## Pages
 
-## For server owners and beacon authors
+- [[Beacons]]: the eight beacons, their recipes, carrying several, Curios
+- [[The Beacon Screen]]: every control, the status light, the tabs
+- [[Effects]]: the twelve effects, sharing, and what each one costs
+- [[Augments]]: the fourteen augments, their tiers and recipes
+- [[Fuel]]: what burns, for how long, and the other ways to charge
+- [[Configuration]]: every server option
+- [[Datapack Guide]]: add effects, augments, tiers and fuels
+- [[Compatibility]]: Curios, JEI, EMI, other mods' effects, servers
+- [[FAQ]]
 
-| | |
-|---|---|
-| **[Configuration](Configuration)** | The four server-side options. |
-| **[Datapack Guide](Datapack-Guide)** | Add your own effects, augments, tiers and fuels. |
-| **[Compatibility](Compatibility)** | Curios, recipe viewers, and what is not supported. |
-| **[FAQ](FAQ)** | Short answers to the recurring questions. |
+## Requirements
+
+| | 1.21.1 | 26.1 | 26.2 |
+|---|---|---|---|
+| Loader | NeoForge 21.1 | NeoForge 26.1.2 | NeoForge 26.2 |
+| Java | 21 | 25 | 25 |
+| [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) *(optional)* | 9.5+ | 15.0+ | 16.0+ |
+| [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) *(optional)* | 19.x | 29.x | 30.x |
+| [EMI](https://www.curseforge.com/minecraft/mc-mods/emi) *(optional)* | 1.1+ | — | — |
+
+The mod is needed on both the client and the server. All three versions have the same content.

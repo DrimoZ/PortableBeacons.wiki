@@ -1,18 +1,20 @@
-**[Portable Beacons](Home)**
+**[[Home]]**
 
-*Playing*
-- [Getting Started](Getting-Started)
-- [Beacons and Tiers](Beacons-and-Tiers)
-- [The Beacon Screen](The-Beacon-Screen)
-- [Effects](Effects)
-- [Augments](Augments)
-- [Fuel](Fuel)
-- [Recipes](Recipes)
+**Playing**
+- [[Beacons]]
+- [[The Beacon Screen]]
+- [[Effects]]
+- [[Augments]]
+- [[Fuel]]
 
-*Running it*
-- [Configuration](Configuration)
-- [Compatibility](Compatibility)
-- [FAQ](FAQ)
+**Running it**
+- [[Configuration]]
+- [[Compatibility]]
+- [[FAQ]]
 
-*Extending it*
-- [Datapack Guide](Datapack-Guide)
+**Extending it**
+- [[Datapack Guide]]
+
+**Links**
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/portables-beacons)
+- [Report a bug](https://github.com/DrimoZ/PortableBeacons/issues/new/choose)
