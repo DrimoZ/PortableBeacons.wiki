@@ -30,7 +30,7 @@ Each has 2 effect slots, 2 augment slots, a 10,800 buffer and shares with your t
 
 ## Creative Beacon
 
-In the creative tab only, with no recipe. Eight effect slots, eight augment slots, every effect at its highest level, every sharing mode, 64 blocks of range, and it burns no fuel. Useful for building, and for testing a datapack's effects without feeding it.
+In the creative tab only, with no recipe. Eight effect slots, eight augment slots, every effect up to level X (past the effect's own limit), every sharing mode, 64 blocks of range, and it burns no fuel. Useful for building, and for testing a datapack's effects without feeding it.
 
 ## Recipes
 

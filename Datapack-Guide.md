@@ -65,6 +65,7 @@ Each beacon item points to one tier file: `tier_1` to `tier_4`, `nether` (Cinder
 | `aura_rank` | `0` | Sharing rank: `0` you, `1` team, `2` everyone, `3` everyone and pets. |
 | `effect_pool` | `[]` | Effect ids, and pools as `"#pool"`. Empty means every effect. |
 | `fuel_multiplier` | `1.0` | Scales every cost on this beacon. `0` burns nothing (the Creative Beacon). |
+| `ignore_effect_caps` | `false` | `true` lets `max_amplifier` override each effect's own `max_amplifier` (the Creative Beacon). Since 2.2.0. |
 
 ## Augments
 

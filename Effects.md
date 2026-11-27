@@ -15,7 +15,7 @@
 | Conduit Power | 3.0 | I | tier III | Tidal |
 | Dolphin's Grace | 2.0 | I | tier III | Tidal |
 
-The **highest level** is the effect's own limit. The beacon has a limit too (level I, or II on a tier IV), and Amplification and Prism raise it. You get the lower of the two: Speed V needs a beacon that reaches V.
+The **highest level** is the effect's own limit. The beacon has a limit too (level I, or II on a tier IV), and Amplification and Prism raise it. You get the lower of the two: Speed V needs a beacon that reaches V. The Creative Beacon is the exception: it ignores the effect's limit, so every effect goes to X.
 
 The list is limited to the vanilla beacon's kind of effects on purpose. A datapack can add any other effect, from the game or from another mod. See [[Datapack Guide]].
 
